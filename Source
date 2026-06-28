@@ -1,0 +1,59 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local giftsFolder = workspace:WaitForChild("ItemPools")
+    :WaitForChild("NormalGifts")
+
+while true do
+    local character = player.Character or player.CharacterAdded:Wait()
+    local root = character:WaitForChild("HumanoidRootPart")
+
+    local gifts = giftsFolder:GetChildren()
+
+    if #gifts > 0 then
+        local gift = gifts[math.random(#gifts)]
+
+        local target
+        if gift:IsA("Model") then
+            target = gift:GetPivot().Position
+        elseif gift:IsA("BasePart") then
+            target = gift.Position
+        end
+
+        if target then
+            character:PivotTo(CFrame.new(target + Vector3.new(0, 3, 0)))
+        end
+    end
+
+    task.wait(0.05)
+end
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local giftsFolder = workspace:WaitForChild("ItemPools", 9e9)
+    :WaitForChild("GoldenGifts", 9e9)
+
+while true do
+    local character = player.Character or player.CharacterAdded:Wait()
+    local root = character:WaitForChild("HumanoidRootPart")
+
+    local gifts = giftsFolder:GetChildren()
+
+    if #gifts > 0 then
+        local gift = gifts[math.random(#gifts)]
+
+        local target
+        if gift:IsA("Model") then
+            target = gift:GetPivot().Position
+        elseif gift:IsA("BasePart") then
+            target = gift.Position
+        end
+
+        if target then
+            character:PivotTo(CFrame.new(target + Vector3.new(0, 3, 0)))
+        end
+    end
+
+    task.wait(0.05)
+end
